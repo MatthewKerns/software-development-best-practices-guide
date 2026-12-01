@@ -5,7 +5,8 @@ State is per project. It is looked for in this order:
   1. $SENDIT_STATE, when set;
   2. the nearest .claude/send-it/ holding a projects.json, from the current folder upward (a project's own repo);
   3. ~/.claude/team/send-it (nothing project-specific belongs there).
-Relative project paths in a repo's registry are read from the folder that holds .claude.
+Relative project paths in a repo's registry are read from the folder that holds .claude; a path that leaves the
+repo ("../other") is read from the repo's main checkout, so it means the same from every git worktree.
 
   projects.json     registry: {"review_hours_per_day": 11, "projects": [{name, path, account, gates, feature_map,
                     decisions, queue, review}]}
@@ -69,14 +70,27 @@ def ensure_state_dir() -> pathlib.Path:
     return state
 
 
+def main_checkout(folder: pathlib.Path) -> pathlib.Path:
+    """The repo's main checkout, also when asked from a linked worktree; the folder itself outside git."""
+    common = git(str(folder), "rev-parse", "--path-format=absolute", "--git-common-dir")
+    return pathlib.Path(common).parent if common and pathlib.Path(common).name == ".git" else folder
+
+
 def load_registry() -> dict:
-    """The registry, with each project's path made absolute."""
+    """The registry, with each project's path made absolute.
+
+    A path inside the repo is read from the checkout that holds the registry, so "." is the worktree you are in.
+    A path that leaves the repo ("../other") is read from the main checkout, so it means the same in every worktree.
+    """
     data = load("projects.json", {})
     state = state_dir()
     base = state.parent.parent if in_repo(state) else state
     for project in data.get("projects", []):
         path = pathlib.Path(project["path"]).expanduser()
-        project["path"] = str(path if path.is_absolute() else (base / path).resolve())
+        if not path.is_absolute():
+            start = main_checkout(base) if in_repo(state) and path.parts[:1] == ("..",) else base
+            path = (start / path).resolve()
+        project["path"] = str(path)
     return data
 
 

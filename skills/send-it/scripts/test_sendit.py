@@ -76,6 +76,16 @@ class StateTest(Sandbox):
                                  "elsewhere": "/somewhere/absolute"})
         self.assertIn(f"state: {self.home.resolve()}", sendit.render_status(T0))
 
+    def test_from_a_worktree_a_path_that_leaves_the_repo_still_means_the_same(self):
+        self.commit("registry")
+        worktree = self.repo / ".worktrees" / "feature"
+        self.git("worktree", "add", "-q", str(worktree), "-b", "feature")
+        os.chdir(worktree)
+        self.assertEqual(sendit.state_dir(), (worktree / ".claude" / "send-it").resolve())
+        paths = {p["name"]: p["path"] for p in sendit.load_registry()["projects"]}
+        self.assertEqual(paths["here"], str(worktree.resolve()))  # "." is the checkout you are working in
+        self.assertEqual(paths["next-door"], str((self.repo.parent / "sibling").resolve()))  # not .worktrees/sibling
+
     def test_another_project_sees_nothing_of_this_one(self):
         other = pathlib.Path(self.tmp.name) / "other-project"
         other.mkdir()

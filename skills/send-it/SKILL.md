@@ -19,8 +19,8 @@ python3 $S status
 ```
 
 **Each project keeps its own registry, in its own repo:** `<repo>/.claude/send-it/projects.json` (start from
-`projects.example.json`; paths may be relative to the repo). The script finds it from any folder inside that repo, and
-`status` prints which one it is using. Corrections and the never-get-to list sit beside it and are committed with the
+`projects.example.json`; paths may be relative to the repo, and `../other-repo` means the same from every git
+worktree). The script finds it from any folder inside that repo, and `status` prints which one it is using. Corrections and the never-get-to list sit beside it and are committed with the
 repo; readings and gate results are kept out of git. Run from another project and you see that project's registry, or
 none. This skill and the shared default state hold nothing about any one project. `SENDIT_STATE=<folder>` overrides.
 
