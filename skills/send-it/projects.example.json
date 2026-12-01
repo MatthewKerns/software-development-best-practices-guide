@@ -1,0 +1,21 @@
+{
+ "review_hours_per_day": 11,
+ "config_dirs": ["~/.claude"],
+ "projects": [
+  {
+   "name": "example-app",
+   "path": ".",
+   "account": "work",
+   "gates": {
+    "lint": "npm run lint",
+    "types": "npm run typecheck",
+    "test": "npm test",
+    "verify": null
+   },
+   "feature_map": "docs/features/README.md",
+   "decisions": "docs/decisions",
+   "queue": "gh issue list --label ready --limit 500 --json number --jq length",
+   "review": "gh pr list --search review-requested:@me --limit 500 --json number --jq length"
+  }
+ ]
+}
