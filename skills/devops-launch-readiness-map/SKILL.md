@@ -54,12 +54,38 @@ The skill is a generalization of one request. Read it as the definition of done:
 > 3. how the architecture and its key abstractions exist, or should exist, to support the requirements, full
 >    functionality, observability and maintainability for the team that will run it;
 > 4. the ideal monitoring dashboards for uptime and correct behavior, and a fix loop that finds faults faster
->    than users report them;
-> 5. every metric we can read or infer along the main user journey, how each is created in code, and where it is
+>    than end users or internal users report them;
+> 5. every metric we can read or infer along the end-user journey, how each is created in code, and where it is
 >    stored down to the table and column, in enough detail for the reports our customers, partners, funders or
->    regulators will ask for: where users struggle, how we notice, what we do about it, and whether it worked;
+>    regulators will ask for: where end users struggle, how we notice, what internal users do about it, and
+>    whether it worked;
 > 6. how we monitor the system and alarm on latency and error rate so an engineer hears about a problem in time;
 > 7. the runbooks used to maintain the software, kept up to date next to the code.
+
+## Two kinds of user
+
+Every system about to launch has both, and the map keeps them apart in every view.
+
+- **End users** are the people the product exists to serve: customers, members, students, patients, the public.
+  They are outside the organization that runs it, and they are who the launch is for.
+- **Internal users** are the people who use the system to run it: staff, administrators, support, reviewers,
+  and content or data operators. Staff of a partner or vendor who work in a back-office screen count as
+  internal users; say which organization each role belongs to.
+
+Never write "users" alone where the kind changes the meaning: a user count, user data, users affected, a user
+report. The two differ in what the map must record:
+
+| | End users | Internal users |
+|---|---|---|
+| Identity | how they sign up and sign in | how access is granted and removed, by whom, and which roles exist |
+| Journey | first contact to the product's main outcome | the back-office work that makes that outcome possible |
+| Data | theirs is the protected data: privacy, consent, retention | what each role can see or change of an end user's data, and the audit trail of it |
+| Metrics | progress, struggle, outcome | queue length, time to act, actions taken per role |
+| Outage | they cannot use the product | the product stays up while work behind it silently stops |
+| Reporting a fault | a path that works in production, with no access to the team | a direct line to the team, and usually the only one in use |
+
+A person can be both, such as a staff member with a customer account. Record how the system tells the two
+apart, and whether an internal role can act as an end user.
 
 ## What to find in the project (find it, do not ask)
 
@@ -67,8 +93,8 @@ The skill is a generalization of one request. Read it as the definition of done:
 |---|---|
 | The pieces: every repository, service and database | the workspace, the infrastructure code, the release manifest (`docs/RELEASE_PIPELINE.md`) |
 | The key requirements and their acceptance criteria | a PRD, a statement of work, a contract, an epics file |
-| The main user journey and its end state | the requirements; the routes of the user-facing app |
-| The supply or back-office journey that feeds it | the admin or partner app, the ingestion or publishing code |
+| The end users, their journey and its end state | the requirements; the routes of the end-user app |
+| The internal users, their roles, and the back-office or supply journeys that feed the end-user journey | the admin or partner app, the role and permission code, the ingestion or publishing code |
 | Who receives reports, and about what | the requirements, the contract, a metrics or reporting spec |
 | Schema source | migrations, an ORM schema file, a schema dump |
 | Infrastructure code, per environment | Terraform, CloudFormation, CDK, Pulumi, platform config files |
@@ -94,6 +120,7 @@ the interview.
 - **Never report a finding as new without checking** the project's issue tracker or board for it.
 - **What is said is a claim until it is seen.** "We have backups" stands only when a setting, a job or a restore
   record is found. Record both, and report the gap.
+- **Say which kind of user.** End user or internal user, in every count, metric, finding and runbook entry.
 - **Assess the project, never the person.** No names in anything written, only roles. No label for the person's
   skill, in conversation or on the page.
 
@@ -130,8 +157,8 @@ much for one script to be right, and a wrong one would be trusted.
 returning file:line citations marked verified, inferred or not found. Briefs are in
 [`references/trace-briefs.md`](references/trace-briefs.md):
 
-1. the main user journey, end to end;
-2. the supply or back-office journey, and every contract between services;
+1. the end-user journey, end to end;
+2. the internal-user journeys (back office and supply), roles and access, and every contract between services;
 3. the metrics inventory;
 4. observability, alarms, health checks, jobs, switches, runbooks, deploy and rollback.
 
@@ -167,19 +194,19 @@ Each of these was a wrong or nearly wrong statement in a real map before it was 
 - **Process migrations in file order.** A table dropped and created again in one file is lost by a parser that
   collects statements by kind. A trigger list built from history includes triggers that were later dropped.
 - **"Cascading" is three questions.** Which deletes cascade by a declared rule; which are refused by a trigger or
-  a restrict rule, so that nothing cascades; and which are done by code, table by table, such as erasing a user.
+  a restrict rule, so that nothing cascades; and which are done by code, table by table, such as erasing an end user.
   Report all three, and the delete order the code relies on.
 - **Say what holds each step in order:** a database constraint or trigger, server code, a feature switch, or only
   the order of the screens. A step held by a switch that defaults off, or by the screens alone, is a finding.
 - **Look for what is built and never reached:** tables no code writes, events never emitted, states never set,
   functions with no caller, feeds with no reader, scheduled scripts with no schedule.
 - **A write path that exists may still be refused.** Check for guards that allow a row only in a test or fixture
-  store. "Users can ask for help" was false in live mode for that reason.
-- **Read the upsert before naming a metric.** A table with one row per user and item, overwritten on each try,
+  store. "End users can ask for help" was false in live mode for that reason.
+- **Read the upsert before naming a metric.** A table with one row per end user and item, overwritten on each try,
   holds the latest outcome, and a count of its rows is a count of items, not of tries.
 - **A number computed on request has no history.** If "stalled" or "at risk" is derived at read time, last
   month's figure cannot be recovered. A period report needs a stored snapshot.
-- **Follow the support chain link by link:** the signal that a user is struggling, how the system notices, what
+- **Follow the support chain link by link:** the signal that an end user is struggling, how the system notices, what
   was done, and what happened next. Mark each link stored, derived or not captured. The last link is usually
   missing.
 - **A health endpoint that answers "ok" may test nothing.** Record whether it checks its dependencies and what

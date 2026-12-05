@@ -21,7 +21,7 @@ conversation, never a verdict.
 | Schema: migration files, an ORM schema, or nothing (changes made in a dashboard) | whether the database can be rebuilt |
 | Infrastructure: code, a hosting platform's config file, or nothing in the repository | whether the environment can be rebuilt |
 | Environment files: an example file, or real values committed | how secrets are handled |
-| More than one environment | whether anything is tried before users see it |
+| More than one environment | whether anything is tried before end users see it |
 | Documents: a README only, a runbook, decision records | what is written down |
 | Error-reporting or monitoring libraries and config | how a failure would be noticed |
 
@@ -33,6 +33,8 @@ conversation, never a verdict.
   would you do?" gets the truth. Prefer "how do you know", "what happens when" and "walk me through the last time".
 - **Confirm what the reading showed** instead of asking it cold: "I see no tests that run automatically. Is that
   right, or do they run somewhere I cannot see?"
+- **Use the person's own word for each kind of user** (customers, members, staff, reviewers) once they have said
+  it. The questions below say "customer" and "staff" as stand-ins. The map says end user and internal user.
 - **No names.** Ask for roles and counts. If a name is offered, record the role.
 - **Change register by the second answer.** If the answers are precise, drop the basics and ask short engineer
   questions. If a question does not land, rephrase it as a situation.
@@ -51,6 +53,8 @@ Pick from these. Do not ask all of them.
   business it serves?
 - When you open the code or the hosting dashboard, how much of it can you read and change yourself?
 - What will you do with the map: decide whether to launch, hand the system to someone, or find out what you have?
+- Who is the product for, and who inside your organization, or a partner's, uses it to do their job? Roughly how
+  many of each? Do they sign in the same way?
 
 **2. How it was built**
 - How was most of it written: by engineers by hand, with AI coding tools, by an agency or contractor, from a
@@ -77,16 +81,17 @@ Pick from these. Do not ask all of them.
 | Releases | Could you put back yesterday's version? Have you ever done it? |
 | Data | If the database were lost now, what would you restore from, and when did someone last try? |
 | Secrets and access | Where do the passwords and keys live? What happens when someone leaves? |
-| Failures | How did you find out about the last problem a user hit? |
-| Usage | How do you know how many people used it yesterday, and whether they finished what they came for? |
+| Failures | How did you find out about the last problem a customer hit? And the last one a member of staff hit? |
+| Usage | How do you know how many customers used it yesterday, and whether they finished what they came for? |
+| Access | Who can see or change a customer's record, and how would you find out who did? |
 | Cost | What did it cost to run last month, and would you hear if that doubled? |
 | Decisions | Where is it written why it was built this way? |
 | Obligations | Has anything been promised to a customer, funder or regulator about uptime, data or reports? |
 
 **5. The launch**
-- When is it, for how many people, and who are they?
+- When is it, for how many end users, and who are they? How many internal users will work in it from day one?
 - What does an hour of downtime cost? A day? Lost data?
-- What becomes real on launch day that is not real today: users, payments, personal data?
+- What becomes real on launch day that is not real today: end users, payments, personal data?
 - Who is expected to maintain it afterwards, and for how many hours a week?
 
 ## Place the project

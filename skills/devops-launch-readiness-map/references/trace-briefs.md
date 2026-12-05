@@ -1,7 +1,8 @@
 # Trace briefs
 
 Four read-only subagents, started together. Fill the placeholders and send each brief whole: a subagent knows only
-what the brief says. Add one line from the interview to each brief when it applies, such as "largely written with
+what the brief says. Name both kinds of user in every brief: the end users (`<END_USER>`) and the internal roles
+(`<INTERNAL_ROLES>`). Add one line from the interview to each brief when it applies, such as "largely written with
 AI tools: report duplicate implementations and half-finished features" or "no migrations exist: the schema is the
 dump at <PATH>".
 
@@ -16,10 +17,10 @@ what you searched). Open with "Read first": corrections to likely assumptions, a
 table to prose. Do not summarize the code's intent from its comments: when a comment and the code disagree, say so.
 ```
 
-## 1. The main user journey
+## 1. The end-user journey
 
 ```
-Trace the path of <PRIMARY_USER> from first contact to <END_STATE> in <MAIN_SERVICE>.
+Trace the path of <END_USER> from first contact to <END_STATE> in <MAIN_SERVICE>.
 
 For each step, in order: the entry point (route or action), the functions called in order with path:line, what is
 read, what is written (table names), the preconditions and the refusal codes, and who may call it.
@@ -27,7 +28,8 @@ read, what is written (table names), the preconditions and the refusal codes, an
 Also report:
 - how a transaction is opened and what is inside one; the lock order; how a retried request is kept from counting
   twice;
-- how the current person is identified, and how staff identity differs;
+- how the end user is identified, and how an internal user (<INTERNAL_ROLES>) is identified differently; whether
+  an internal user can act as an end user, and what records that;
 - every switch and what it gates, with its default;
 - every scheduled job and in-process timer: what it does, its schedule, where the schedule is defined;
 - which orderings are enforced by a database trigger or constraint (name the migration), which by server code,
@@ -36,10 +38,12 @@ Also report:
 - a final "dependency order" list.
 ```
 
-## 2. The supply journey and the contracts
+## 2. The internal-user journeys and the contracts
 
 ```
-Trace how <SUPPLY_THING> gets from <SUPPLIER> to being visible to <PRIMARY_USER>, across <SERVICES>.
+Trace the work internal users (<INTERNAL_ROLES>) do in <SERVICES>, starting with how <SUPPLY_THING> gets from
+<SUPPLIER> to being visible to <END_USER>, then each other back-office task that the end-user journey waits on
+(approvals, reviews, support, corrections).
 
 For each stage: functions in call order with path:line, reads, writes, preconditions, the role required.
 
@@ -48,7 +52,8 @@ Also report:
   frequency, timeouts, and what each side does when the other is down;
 - approval and sign-off rules, and separation of duties, with where each is enforced;
 - where two services hold different ids for the same thing and how they are converted;
-- staff identity and roles in each service, and which is the source of truth;
+- internal-user identity and roles in each service, which is the source of truth, how access is granted and
+  removed, and what each role can read or change of an end user's data;
 - the audit trail: who writes it, and what makes it append-only;
 - what a newer service replaces in an older one, and what it does not.
 ```
@@ -56,12 +61,13 @@ Also report:
 ## 3. The metrics inventory
 
 ```
-Inventory everything <SYSTEM> records or computes about <PRIMARY_USER>'s progress toward <END_STATE>.
+Inventory everything <SYSTEM> records or computes about <END_USER>'s progress toward <END_STATE>.
 
 Part 1, stored facts: per table, the columns, the grain, the writer (path:line) and its trigger, whether rows are
 appended or overwritten, the data class, the retention rule and whether a job enforces it.
 Part 2, computed numbers: the definition as code states it, the source, when it is computed, whether it is stored,
 who sees it.
+Part 2b, what is recorded about internal users' work: actions on an end user's record, queue and review times.
 Part 3, what each report audience (<AUDIENCES>) receives: the contract or page, the exact fields, suppression
 rules, and what is never sent.
 Part 4, struggle signals: for each of repeated failure, time spent, stalled progress, failed final step, help
@@ -91,7 +97,8 @@ Part 4, health endpoints and what each tests; startup guards; scheduled jobs and
 kill switches and how each is flipped.
 Part 5, operating documents: per document, its procedures and its date; for each alarm, whether it names a runbook
 entry and whether the entry exists; stale statements.
-Part 6, how a user reports a problem; how an error in production is noticed; deploy and rollback tooling and where
+Part 6, how an end user reports a problem, and how an internal user does; how an error in production is noticed;
+deploy and rollback tooling and where
 it lives; migration safety; what CI gates.
 
 Files that are not in version control are invisible to you: say what you could not see.

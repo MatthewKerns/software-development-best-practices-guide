@@ -15,7 +15,8 @@ only as a color. Every claim is verified, inferred or not found.
 
 ## 2. Infrastructure
 
-- One diagram of the running environment: people, edge, load balancing, services, databases, shared services
+- One diagram of the running environment: end users and internal users (drawn apart, each with its way in), edge,
+  load balancing, services, databases, shared services
   (sign-in, mail, storage, queues, schedulers, AI), monitoring, and what sits outside (source control, CI, build
   machines, third-party systems). Solid for running, dashed for code-only.
 - A table per piece: repository, what it runs on, its data store, its infrastructure code, its state.
@@ -33,7 +34,10 @@ only as a color. Every claim is verified, inferred or not found.
 
 ## 4. Logic and call order
 
-- For each journey, a numbered table: the requirement, the functions in call order with file:line, what each
+- The roles: each kind of end user and each internal role, how it is identified, what it may do, and where that
+  is enforced.
+- For each journey, end-user first and then each internal-user journey, a numbered table: the requirement, the
+  functions in call order with file:line, what each
   writes, what refuses it, and what holds the order (database, server, switch, screens).
 - What runs without a person: every job and timer, its schedule, what it records, and where it runs.
 - Every contract between services: who serves, who reads, how often, and what each side does when the other is
@@ -51,7 +55,10 @@ only as a color. Every claim is verified, inferred or not found.
 
 ## 6. Metrics
 
-- Facts stored per user, by step of the journey: table, grain, what it holds, the function that writes it, when.
+- Facts stored per end user, by step of the journey: table, grain, what it holds, the function that writes it,
+  when.
+- Facts stored about internal users' work: who did what to which end user's record and when, queue and review
+  times. Say whether these can be reported per role without naming a person.
 - Numbers the system computes: definition in code, where, when computed, where stored, who sees it.
 - What each report audience actually receives today, and what they never receive.
 - The questions an audience will ask (who stopped, where, why, what was done, did it work), each marked
@@ -69,10 +76,13 @@ only as a color. Every claim is verified, inferred or not found.
   request id across services, access-log export, a service target, paging, cost alerts, alarms that never send an
   all-clear.
 - Proposed service targets: the measure, the target, the alarm. Marked as proposals.
-- Proposed dashboards as wireframes: is the platform up; health of the main journey; health of the supply
-  journey; jobs, mail and switches; user engagement and support.
+- Proposed dashboards as wireframes: is the platform up; health of the end-user journey; health of the
+  internal-user journeys (queues, reviews, supply); jobs, mail and switches; end-user engagement and support.
+- For every alarm and target, which kind of user it protects. An outage of an internal tool is rated by what it
+  stops for end users, and how soon.
 - A fix loop that stays ahead of reports: a reference on every error page that matches one log line; a report
-  path that works in production; every alarm and report becomes a ticket; a nightly pass over new failure lines;
+  path for end users that works in production, and a separate one for internal users; every alarm and report
+  becomes a ticket; a nightly pass over new failure lines;
   every fix adds a check; five numbers reviewed weekly (found by us against reported to us, opened against
   closed, age of the oldest, time to acknowledge, time to fix).
 - Health checks, startup guards and kill switches that exist.
@@ -85,7 +95,8 @@ only as a color. Every claim is verified, inferred or not found.
 - Missing runbooks. Check at least: production deploy and rollback, who is told and how fast, the site
   unreachable from outside, a failure that crosses services, a data correction, a data request.
 - How to keep them current beside the code: one layout per repository, a build rule that fails when a failure
-  event lacks an alarm and an entry, a fixed shape per entry (what the user sees, how to confirm, the fix, how to
+  event lacks an alarm and an entry, a fixed shape per entry (what the end user or the internal user sees, how to
+  confirm, the fix, how to
   verify, when last exercised), a change to the runbook in the same change as the fix, and drills on a calendar.
 
 ## 9. Build next
