@@ -90,6 +90,7 @@ Meets regulatory requirements and industry standards.
 
 ### Operational Guides
 - **`prod-deploy-review` skill** (`skills/prod-deploy-review/`) - the executable pre-deployment gate. Classifies a change by blast radius, spawns only the reviewer lenses that radius warrants, runs the deterministic checks (staging parity, rollback, served-artefact verification) and emits GO / NO-GO / GO WITH CONDITIONS. Replaces the never-written `PRODUCTION_DEPLOYMENT_CHECKLIST.md` this line used to point at.
+- **`devops-launch-readiness-map` skill** (`skills/devops-launch-readiness-map/`) - the whole-system map to make before launch or handover. Read-only: where the infrastructure lives, the data model and its delete rules, the call order behind each key requirement, every metric and where it is stored, which alarms are on and who they tell, and the runbooks, with the gaps in each. `prod-deploy-review` gates one change; this maps the system that change lands in.
 - **[ROLLBACK_AND_RECOVERY.md](ROLLBACK_AND_RECOVERY.md)** - Disaster recovery and rollback procedures
 - **[MONITORING_AND_OBSERVABILITY.md](MONITORING_AND_OBSERVABILITY.md)** - Monitoring setup and alerting configuration
 - **[RAILWAY_DEPLOYMENT_BEST_PRACTICES.md](RAILWAY_DEPLOYMENT_BEST_PRACTICES.md)** - Comprehensive Railway deployment guide (distilled from 159 commits)
