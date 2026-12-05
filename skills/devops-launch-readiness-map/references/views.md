@@ -5,6 +5,8 @@ only as a color. Every claim is verified, inferred or not found.
 
 ## 1. Overview
 
+- "Who this map is for and where the project stands": the reader's role, how the project was built and is run,
+  and the placement table from the interview with both columns, said and seen. No names.
 - "Read first": the findings, most severe first, one or two sentences each.
 - One card per piece: what it is, its size (tables, functions), whether it is running.
 - A table from each thing that was asked for to the view that answers it and the state of the thing itself.
@@ -88,6 +90,8 @@ only as a color. Every claim is verified, inferred or not found.
 
 ## 9. Build next
 
-- The work in order, each with why now, what it touches and what it needs from the owner.
+- The work in order, each with why now, what it touches and what it needs from the owner. The order follows the
+  placement: where most aspects sit at "in someone's head" or "by hand", the first five foundations in
+  `interview.md` come before everything else and the rest is capped at ten.
 - The decisions that are the owner's, each with a recommendation.
 - What the map did not check.

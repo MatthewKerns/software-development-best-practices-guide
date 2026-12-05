@@ -1,7 +1,9 @@
 # Trace briefs
 
 Four read-only subagents, started together. Fill the placeholders and send each brief whole: a subagent knows only
-what the brief says.
+what the brief says. Add one line from the interview to each brief when it applies, such as "largely written with
+AI tools: report duplicate implementations and half-finished features" or "no migrations exist: the schema is the
+dump at <PATH>".
 
 Common to all four, at the top of every brief:
 

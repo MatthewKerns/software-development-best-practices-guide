@@ -5,8 +5,9 @@ description: |
   infrastructure lives, the data model with every relationship and delete rule, the business logic and the order its
   functions must be called in, the abstractions that exist or should, every metric the product can report and how
   each is made and stored, what is monitored and alarmed, the dashboards and fix loop it should have, and the
-  runbooks kept beside the code. Read-only. Findings first, with file:line evidence, and proposals marked as
-  proposals. Use for "/devops-launch-readiness-map", "map the platform", "launch readiness map", "handover map",
+  runbooks kept beside the code. Opens with a short interview about who is asking, how the project was built and
+  how it is run today, then pitches the map to that level, from a first product built with AI tools to an engineered
+  system with a team. Read-only. Findings first, with file:line evidence, and proposals marked as proposals. Use for "/devops-launch-readiness-map", "map the platform", "launch readiness map", "handover map",
   "what do we need to operate this", "are we ready to launch", or before a launch, a handover or a retainer.
 allowed-tools: [Agent, Bash, Read, Glob, Grep, Write, Edit, AskUserQuestion]
 ---
@@ -27,8 +28,8 @@ cross-referencing four or more bodies of evidence and noticing where they disagr
 confident map with wrong joins. If the session is on a smaller model or a lower effort, say so in one line before
 starting.
 
-The read-only traces in step 3 may run on a cheaper model, and only because step 4 treats every claim they return
-as a hypothesis.
+The read-only traces in step 4 may run on a cheaper model, and only because step 5 treats every claim they return
+as a hypothesis. The interview in step 1 stays with the main session.
 
 ## Reference Resolution
 
@@ -60,7 +61,7 @@ The skill is a generalization of one request. Read it as the definition of done:
 > 6. how we monitor the system and alarm on latency and error rate so an engineer hears about a problem in time;
 > 7. the runbooks used to maintain the software, kept up to date next to the code.
 
-## What to find before starting (find it, do not ask)
+## What to find in the project (find it, do not ask)
 
 | Input | Where it usually is |
 |---|---|
@@ -73,8 +74,9 @@ The skill is a generalization of one request. Read it as the definition of done:
 | Infrastructure code, per environment | Terraform, CloudFormation, CDK, Pulumi, platform config files |
 | Existing operating documents | `RUNBOOK`, `docs/ops`, release and incident docs |
 
-Ask one question only when the requirements or the report audience cannot be found anywhere. Otherwise state the
-assumption in the report and carry on.
+These are facts the project holds, so they are found, never asked. The interview in step 1 is for what the
+project cannot say. If the requirements or the report audience cannot be found anywhere, add that one question to
+the interview.
 
 ## Rules
 
@@ -90,13 +92,26 @@ assumption in the report and carry on.
 - **Nothing personal, secret or licensed goes in the map.** It stays private until the owner shares it.
 - **Extract by script before reading.** Counts come from a program, never from reading and tallying.
 - **Never report a finding as new without checking** the project's issue tracker or board for it.
+- **What is said is a claim until it is seen.** "We have backups" stands only when a setting, a job or a restore
+  record is found. Record both, and report the gap.
+- **Assess the project, never the person.** No names in anything written, only roles. No label for the person's
+  skill, in conversation or on the page.
 
 ## Steps
 
-**1. Scope and snapshot.** List the pieces and what each owns. Snapshot the default branch of each. Note which
+**1. Look, then interview.** Read the repository for five minutes, then hold a short conversation: who is asking
+and what they need, how the project was built, who runs it now, what they have in place to keep track of what
+matters, and what the launch is. Place each aspect of the project on four levels (in someone's head, by hand,
+written and repeatable, enforced), once from what was said and once from what was seen. The signals to read, how
+to ask, the question bank and what each placement changes are in
+[`references/interview.md`](references/interview.md). If the person says to skip it, place the project from the
+reading alone and state the assumptions. The placement decides the language of every view, how the extraction in
+step 3 is done when there are no migrations or infrastructure code, and the order of the build list.
+
+**2. Scope and snapshot.** List the pieces and what each owns. Snapshot the default branch of each. Note which
 environments exist as running, as code only, or as an empty account.
 
-**2. Extract by script.** Write small throwaway programs for this project's dialects and keep them with the
+**3. Extract by script.** Write small throwaway programs for this project's dialects and keep them with the
 output. Three artefacts:
 
 - *Schema model:* per table, the columns, types, keys, declared foreign keys with their delete rule, triggers,
@@ -111,7 +126,7 @@ output. Three artefacts:
 No generic extractor ships with this skill on purpose: migrations, ORMs and infrastructure languages differ too
 much for one script to be right, and a wrong one would be trusted.
 
-**3. Trace in parallel.** Start one read-only subagent per trace, all in one message, each on the snapshot, each
+**4. Trace in parallel.** Start one read-only subagent per trace, all in one message, each on the snapshot, each
 returning file:line citations marked verified, inferred or not found. Briefs are in
 [`references/trace-briefs.md`](references/trace-briefs.md):
 
@@ -122,19 +137,20 @@ returning file:line citations marked verified, inferred or not found. Briefs are
 
 Do not trace the same thing yourself while they run. Draft the infrastructure and data model views instead.
 
-**4. Verify.** For each trace, check at least ten claims against the code, choosing the ones a finding will rest
+**5. Verify.** For each trace, check at least ten claims against the code, choosing the ones a finding will rest
 on. Where two traces disagree, the disagreement is a finding to settle in the code, never to average. Correct the
 draft, and keep the traces as evidence with a note that they are model output.
 
-**5. Compare with live state, if a read-only session exists.** What is running, what is switched on, who an alarm
+**6. Compare with live state, if a read-only session exists.** What is running, what is switched on, who an alarm
 tells. Timestamp it. Without a session, say that the map describes what the code would create.
 
-**6. Write the nine views.** The required content of each is in [`references/views.md`](references/views.md):
-overview, infrastructure, data model, logic and call order, architecture, metrics, monitoring, runbooks, build
-next. For monitoring standards cite `09-production-readiness/MONITORING_AND_OBSERVABILITY.md`; for recovery,
+**7. Write the nine views,** pitched at the level found in step 1. The required content of each is in
+[`references/views.md`](references/views.md): overview, infrastructure, data model, logic and call order,
+architecture, metrics, monitoring, runbooks, build next. A view about something that does not exist is one honest
+line, never a page of proposals. For monitoring standards cite `09-production-readiness/MONITORING_AND_OBSERVABILITY.md`; for recovery,
 `09-production-readiness/ROLLBACK_AND_RECOVERY.md`.
 
-**7. Report.** See Output.
+**8. Report.** See Output.
 
 ## Hard-won rules
 
@@ -183,6 +199,7 @@ Write everything to one dated folder in the project, in its planning or operatio
 (`docs/ops/launch-map-YYYY-MM-DD/` if the project has no convention):
 
 ```
+interview.md             roles (no names), answers, the placement said and seen, assumptions
 index.html or index.md   the nine views, one navigable document
 model.json               the schema model
 functions.json           the function index
@@ -197,12 +214,13 @@ asked.
 
 Then report, in this order and briefly:
 
-1. **What the map found:** the five to seven findings that matter, each rated with the guide's severity
+1. **Where the project stands:** two or three sentences from the placement, with the gaps between said and seen.
+2. **What the map found:** the five to seven findings that matter, each rated with the guide's severity
    (Critical, High, Medium, Low) as defined in `09-production-readiness/PRODUCTION_READINESS_FRAMEWORK.md`.
-2. **Corrections:** anything said earlier in the session that the evidence overturned, with the old and new figure.
-3. **Limits:** what was not read live, what was reported by a trace and not checked, what is unknown.
-4. **Decisions for the owner:** only those that change what gets built.
-5. **Where the files are,** and that nothing was committed or deployed.
+3. **Corrections:** anything said earlier in the session that the evidence overturned, with the old and new figure.
+4. **Limits:** what was not read live, what was reported by a trace and not checked, what is unknown.
+5. **Decisions for the owner:** only those that change what gets built.
+6. **Where the files are,** and that nothing was committed or deployed.
 
 ## Refresh
 
