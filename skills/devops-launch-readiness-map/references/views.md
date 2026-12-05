@@ -1,7 +1,7 @@
 # The nine views
 
 What each view of the map must contain. Every table row carries its state as words (built, partly, missing), not
-only as a colour. Every claim is verified, inferred or not found.
+only as a color. Every claim is verified, inferred or not found.
 
 ## 1. Overview
 

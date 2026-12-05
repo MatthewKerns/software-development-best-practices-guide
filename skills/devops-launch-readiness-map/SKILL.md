@@ -52,7 +52,7 @@ The skill is a generalization of one request. Read it as the definition of done:
 >    requirements, and the dependencies that order creates;
 > 3. how the architecture and its key abstractions exist, or should exist, to support the requirements, full
 >    functionality, observability and maintainability for the team that will run it;
-> 4. the ideal monitoring dashboards for uptime and correct behaviour, and a fix loop that finds faults faster
+> 4. the ideal monitoring dashboards for uptime and correct behavior, and a fix loop that finds faults faster
 >    than users report them;
 > 5. every metric we can read or infer along the main user journey, how each is created in code, and where it is
 >    stored down to the table and column, in enough detail for the reports our customers, partners, funders or
