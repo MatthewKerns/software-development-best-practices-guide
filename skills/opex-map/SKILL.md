@@ -1,5 +1,5 @@
 ---
-name: devops-launch-readiness-map
+name: opex-map
 description: |
   Before a software project launches, map every piece of it for the team that will run it afterwards: where the
   infrastructure lives, the data model with every relationship and delete rule, the business logic and the order its
@@ -7,12 +7,12 @@ description: |
   each is made and stored, what is monitored and alarmed, the dashboards and fix loop it should have, and the
   runbooks kept beside the code. Opens with a short interview about who is asking, how the project was built and
   how it is run today, then pitches the map to that level, from a first product built with AI tools to an engineered
-  system with a team. Read-only. Findings first, with file:line evidence, and proposals marked as proposals. Use for "/devops-launch-readiness-map", "map the platform", "launch readiness map", "handover map",
+  system with a team. Read-only. Findings first, with file:line evidence, and proposals marked as proposals. Use for "/opex-map", "opex map", "operational excellence map", "map the platform", "launch readiness map", "handover map",
   "what do we need to operate this", "are we ready to launch", or before a launch, a handover or a retainer.
 allowed-tools: [Agent, Bash, Read, Glob, Grep, Write, Edit, AskUserQuestion]
 ---
 
-# Launch readiness map
+# Opex map (launch readiness map)
 
 Goal: one navigable map of a system that is about to launch, written for the people who will keep it running. It
 answers nine questions with evidence, says plainly what is missing, and ends in an ordered build list and the
